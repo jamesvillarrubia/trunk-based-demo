@@ -17,25 +17,40 @@
     }
   },
   "domains": {
-    "api": {
-      "paths": ["src/api/**"],
-      "description": "API application changes",
-      "test": true
+    "frontend": {
+      "paths": ["src/frontend/**"],
+      "description": "Frontend application changes",
+      "test": true,
+      "deployable": true,
+      "remoteTestable": true
     },
-    "web": {
-      "paths": ["src/web/**"],
-      "description": "Web application changes", 
-      "test": true
+    "backend": {
+      "paths": ["src/backend/**"],
+      "description": "Backend API changes",
+      "test": true,
+      "deployable": true,
+      "remoteTestable": true
     },
-    "libs": {
-      "paths": ["src/libs/**"],
+    "mobile": {
+      "paths": ["src/mobile/**"],
+      "description": "Mobile application changes",
+      "test": true,
+      "deployable": false,
+      "remoteTestable": true
+    },
+    "shared": {
+      "paths": ["src/shared/**"],
       "description": "Shared library changes",
-      "test": true
+      "test": true,
+      "deployable": false,
+      "remoteTestable": false
     },
     "cicd": {
       "paths": [".github/workflows/**"],
       "description": "CI/CD configuration changes",
-      "test": false
+      "test": false,
+      "deployable": false,
+      "remoteTestable": false
     }
   },
   "workflows": {
